@@ -34,7 +34,7 @@ class Library:
             return False
 
         if book.is_borrowed:
-            print(f"Book '{isbn}' is currently being borrwoed")
+            print(f"Book '{isbn}' is currently being borrowed")
             return False
 
         book.is_borrowed = True
@@ -59,16 +59,10 @@ class Library:
             self.books = []
 
             for item in data:
-                rebuild_book = Book(
-                    isbn=item["isbn"],
-                    title=item["title"],
-                    author=item["author"],
-                    year=item["year"],
-                    is_borrowed=item["is_borrowed"],
-                )
+                rebuild_book = Book(**item)
                 self.books.append(rebuild_book)
 
-                print(f"Successfully added {len(self.books)} to library")
+            print(f"Successfully added {len(self.books)} to library")
 
         except FileNotFoundError:
             # check file-not-found
